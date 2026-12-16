@@ -1,0 +1,22 @@
+{
+  // Checks the extension (index.ts) and the plain JS it imports (// @ts-check JSDoc types).
+  // mod/ runs inside the Herdr app with its own runtime types: `npm run check:mod` checks it there.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["index.ts", "*.mjs", "widgets/*/*.mjs", "test/*.mjs"],
+  "exclude": ["node_modules", "mod"]
+}

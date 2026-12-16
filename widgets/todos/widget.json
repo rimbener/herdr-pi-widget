@@ -3,7 +3,7 @@
   "description": "One item per task in Main: doing, done, waiting. Colored by status.",
   "source": {
     "kind": "command",
-    "command": "node widgets/todos/gather.mjs"
+    "command": "node .agents/widgets/todos/gather.mjs"
   },
   "model": "claude-bridge/claude-haiku-5-5",
   "thinking": "off",

@@ -1,14 +1,27 @@
 {
   "name": "herdr-pi-widget",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "/widget: small panels beside Main in the Herdr app. Code gathers, a small model judges, you click.",
   "license": "MIT",
   "type": "module",
   "keywords": ["pi-package", "pi", "herdr"],
   "pi": {"extensions": ["./index.ts"]},
-  "files": ["index.ts", "lib.mjs", "widget.mjs", "mod", "widgets", "README.md", "LICENSE"],
+  "files": ["index.ts", "lib.mjs", "util.mjs", "spec.mjs", "trust.mjs", "providers.mjs", "actions.mjs", "widget.mjs", "mod/main.js", "mod/mod.json", "widgets", "README.md", "LICENSE"],
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "node --test test/*.test.mjs",
+    "check": "npm run typecheck && npm test",
+    "check:mod": "herdr-app check mod"
+  },
+  "engines": {"node": ">=20"},
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=1.4.0 <2",
     "@earendil-works/pi-tui": ">=1.4.0 <2"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@earendil-works/pi-tui": "^1.10.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
   }
 }

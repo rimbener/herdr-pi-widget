@@ -3,13 +3,13 @@
   "description": "Suggests project-wide memories from prompts typed in Main. Keep appends one line to MEMORIES.md; Dismiss hides the suggestion for good.",
   "source": {
     "kind": "command",
-    "command": "node widgets/memories/gather.mjs"
+    "command": "node .agents/widgets/memories/gather.mjs"
   },
   "model": "claude-bridge/claude-haiku-5-5",
   "thinking": "low",
   "actions": [
-    { "id": "keep", "kind": "write", "key": "w", "label": "Keep", "file": "MEMORIES.md", "field": "title", "append": true, "one_line": true, "record": "widgets/memories/kept.md" },
-    { "id": "dismiss", "kind": "write", "key": "d", "label": "Dismiss", "file": "widgets/memories/dismissed.md", "field": "id", "append": true, "one_line": true }
+    { "id": "keep", "kind": "write", "key": "w", "label": "Keep", "file": "MEMORIES.md", "field": "title", "append": true, "one_line": true, "max_length": 100, "record": ".agents/widgets/memories/kept.md" },
+    { "id": "dismiss", "kind": "write", "key": "d", "label": "Dismiss", "file": ".agents/widgets/memories/dismissed.md", "field": "id", "append": true, "one_line": true }
   ],
   "order": ["memory"],
   "item_ids": "prompts",
