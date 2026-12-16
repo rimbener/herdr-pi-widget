@@ -41,7 +41,10 @@ async function confirmTrust(root, name, io) {
 /** @param {string[]} argv @param {Io} io */
 export async function dispatch(argv, io) {
   const { root, ask, say } = io;
-  const [cmd, ...words] = argv;
+  // The panel passes the state folder of the Pi that opened it (trust, Main's session), whatever env it runs in.
+  const sd = argv.find((w) => w.startsWith("--state-dir="));
+  if (sd) process.env.WIDGET_STATE_DIR = sd.slice(12);
+  const [cmd, ...words] = argv.filter((w) => !w.startsWith("--state-dir="));
   if (!cmd) return say(L.formatList(await L.listWidgets(root)));
   if (cmd === "--help" || cmd === "-h" || cmd === "help") return say(L.HELP);
   switch (cmd) {

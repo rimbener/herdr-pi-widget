@@ -51,7 +51,7 @@ Earlier versions used `widgets/` at the project root. `/widget` points out widge
 
 ## Trust
 
-A widget's `widget.json` and the scripts in its folder are code that runs on your machine: the source command on every refresh, an MCP server, `cleanup.mjs` when the panel closes. None of it runs until you trust the widget. `/widget trust <name>` shows the source command, the scripts and what each write action may touch, and asks you to confirm. Trust stores a hash of `widget.json` and every script in the widget folder (in `~/.pi/agent/state/widget/trust.json`). A change to any of them needs trust again; data files (`state.json`, `kept.md`, `instructions.md`, ...) do not. If Pi does not trust the project, widgets in it cannot be trusted.
+A widget's `widget.json` and the scripts in its folder are code that runs on your machine: the source command on every refresh, an MCP server, `cleanup.mjs` when the panel closes. None of it runs until you trust the widget. `/widget trust <name>` shows the source command, the scripts and what each write action may touch, and asks you to confirm. Trust stores a hash of `widget.json` and every script in the widget folder (in `state/widget/trust.json` of your Pi profile: `~/.pi/agent`, or `PI_CODING_AGENT_DIR`, so a separate profile such as a lab keeps its own trust). A change to any of them needs trust again; data files (`state.json`, `kept.md`, `instructions.md`, ...) do not. If Pi does not trust the project, widgets in it cannot be trusted.
 
 Trust does not cover a script outside the widget folder that the source command calls. Keep a widget's scripts in its folder.
 

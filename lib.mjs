@@ -564,7 +564,7 @@ export async function openWidget(root, name, { sample = false } = {}) {
     if (f.ok) return { pane: prev.pane, reused: true };
     await fs.rm(panePath(root, name), { force: true });
   }
-  const props = { name, root, kit: KIT, main, mode: sample ? "sample" : "live" };
+  const props = { name, root, kit: KIT, main, mode: sample ? "sample" : "live", stateDir: stateDir() };
   const r = await herdrDo("pane.split", { direction: "right", pane: mine.pane, mod: "widget", props });
   if (!r.ok || !r.out?.pane) throw new Error(`pane.split failed: ${(r.error ?? "no pane returned").slice(0, 300)}. Is the widget mod linked? Run: node ${path.join(KIT, "widget.mjs")} install`);
   await writeJson(panePath(root, name), { pane: r.out.pane, main, at: new Date().toISOString() });

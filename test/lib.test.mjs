@@ -142,3 +142,22 @@ test("widget folders use .agents/widgets", async () => {
   assert.deepEqual((await listWidgets(p.root)).widgets.map((w) => w.name), ["x"]);
   await p.cleanup();
 });
+
+test("state follows the Pi profile, and --state-dir from the panel wins", async () => {
+  const { stateDir } = await import("../util.mjs");
+  const saved = { w: process.env.WIDGET_STATE_DIR, p: process.env.PI_CODING_AGENT_DIR };
+  try {
+    delete process.env.WIDGET_STATE_DIR;
+    process.env.PI_CODING_AGENT_DIR = "/lab/agent";
+    assert.equal(stateDir(), "/lab/agent/state/widget");
+    const p = await project({});
+    const dir = path.join(p.base, "panel-state");
+    await dispatch(["trust", "w", `--state-dir=${dir}`], { root: p.root, ask: async () => "", say: () => {}, confirm: async () => true });
+    assert.ok(existsSync(path.join(dir, "trust.json")));
+    assert.equal(await trustStatus(p.root, "w"), "trusted");
+    await p.cleanup();
+  } finally {
+    if (saved.w === undefined) delete process.env.WIDGET_STATE_DIR; else process.env.WIDGET_STATE_DIR = saved.w;
+    if (saved.p === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = saved.p;
+  }
+});

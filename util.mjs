@@ -22,8 +22,11 @@ export function checkName(name) {
   return name;
 }
 
-/** Per-user state of this extension (session records, trust, provider cache). WIDGET_STATE_DIR overrides it (tests). */
-export const stateDir = () => process.env.WIDGET_STATE_DIR || path.join(os.homedir(), ".pi", "agent", "state", "widget");
+/**
+ * Per-user state of this extension (session records, trust, provider cache): <Pi agent dir>/state/widget,
+ * so a separate Pi profile (PI_CODING_AGENT_DIR, e.g. a lab) has its own trust. WIDGET_STATE_DIR overrides it.
+ */
+export const stateDir = () => process.env.WIDGET_STATE_DIR || path.join(process.env.PI_CODING_AGENT_DIR || path.join(os.homedir(), ".pi", "agent"), "state", "widget");
 
 /** @param {string} p */
 export const readJson = async (p) => JSON.parse(await fs.readFile(p, "utf8"));

@@ -63,7 +63,7 @@ export default class Widget extends View {
   async close(_cx) {
     if (!this.p.root || !this.p.kit) return;
     if ((await readTextFile(join(this.dir, "cleanup.mjs"))) == null) return;
-    await exec("node", [join(this.p.kit, "widget.mjs"), "cleanup", this.p.name], { cwd: this.p.root, timeout: 30000 }).catch(() => {});
+    await exec("node", [join(this.p.kit, "widget.mjs"), "cleanup", this.p.name, ...this.stateArg()], { cwd: this.p.root, timeout: 30000 }).catch(() => {});
   }
 
   async dump(_cx) {
@@ -115,6 +115,7 @@ export default class Widget extends View {
       const args = [join(this.p.kit, "widget.mjs"), "refresh", this.p.name];
       if (this.p.mode === "sample") args.push("--sample");
       if (this.p.main) args.push(`--main=${this.p.main}`);
+      args.push(...this.stateArg());
       try { await exec("node", args, { cwd: this.p.root, timeout: 330000 }); }
       catch (e) { this.msg = "refresh failed: " + e; }
       this.busy = false;
@@ -132,6 +133,9 @@ export default class Widget extends View {
     if (typeof name !== "string") return t.muted;
     return name.startsWith("#") ? name : (t[name] ?? t.muted);
   }
+
+  // The state folder of the Pi that opened the panel (trust, Main's session record).
+  stateArg() { return this.p.stateDir ? [`--state-dir=${this.p.stateDir}`] : []; }
 
   items() { const i = this.state?.items; return Array.isArray(i) ? i.filter((x) => x && typeof x.title === "string") : []; }
   key(it) { return String(it.id ?? it.title); }
@@ -168,6 +172,7 @@ export default class Widget extends View {
   async kit(cmd, action, item, extra = []) {
     const args = [join(this.p.kit, "widget.mjs"), cmd, this.p.name, action.id, String(item.id), ...extra];
     if (this.p.main) args.push(`--main=${this.p.main}`);
+    args.push(...this.stateArg());
     const r = await exec("node", args, { cwd: this.p.root, timeout: 60000 });
     try { return JSON.parse(r.stdout); } catch { return { ok: false, error: (r.stderr || r.stdout || `exit ${r.code}`).trim().slice(0, 300) }; }
   }
