@@ -1,0 +1,14 @@
+{
+  "name": "herdr-pi-widget",
+  "version": "0.1.0",
+  "description": "/widget: small panels beside Main in the Herdr app. Code gathers, a small model judges, you click.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["pi-package", "pi", "herdr"],
+  "pi": {"extensions": ["./index.ts"]},
+  "files": ["index.ts", "lib.mjs", "widget.mjs", "mod", "README.md", "LICENSE"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.4.0 <2",
+    "@earendil-works/pi-tui": ">=1.4.0 <2"
+  }
+}
