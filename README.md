@@ -16,6 +16,15 @@ pi install /path/to/herdr-pi-plugins/herdr-pi-widget
 
 Run `/reload` in Pi, or start Pi again. At start the extension links its panel mod into `~/.config/herdr-app/mods/widget`.
 
+## Bundled widgets
+
+| Widget | What |
+|---|---|
+| `memories` | Suggests project-wide rules from prompts typed in Main. Keep appends one line to `MEMORIES.md`; Dismiss hides it for good. |
+| `todos` | One card per task in Main: doing, done, waiting. |
+
+When Pi starts, any bundled widget missing from the project's `widgets/` folder is copied there. A widget that is already there is never overwritten, so your edits stay. Delete a widget's folder and it comes back at the next start. Saved data (`state.json`, `sample.json`, reports) is not bundled.
+
 ## Use
 
 | Command | What happens |

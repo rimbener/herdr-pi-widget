@@ -1,0 +1,24 @@
+{
+  "name": "todos",
+  "description": "One item per task in Main: doing, done, waiting. Colored by status.",
+  "source": {
+    "kind": "command",
+    "command": "node widgets/todos/gather.mjs"
+  },
+  "model": "claude-bridge/claude-haiku-5-5",
+  "thinking": "off",
+  "actions": [],
+  "refresh_seconds": 300,
+  "order": [
+    "waiting",
+    "doing",
+    "done"
+  ],
+  "max_per_tag": {
+    "done": 5
+  },
+  "max_age_hours": {
+    "done": 12
+  },
+  "clear": true
+}

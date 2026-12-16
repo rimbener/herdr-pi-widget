@@ -488,6 +488,22 @@ export async function closeWidget(root, name) {
 }
 
 // ---------- install: link the mod into the Herdr app ----------
+/** Copy the widgets bundled with this package (widgets/<name>/) into the project's widgets/ folder. Never overwrites: a widget that already exists there, edited or not, is left alone. */
+export async function seedWidgets(root) {
+  const src = path.join(KIT, "widgets");
+  let names = [];
+  try { names = (await fs.readdir(src, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name); } catch { return []; }
+  const added = [];
+  for (const name of names) {
+    const dest = dirOf(root, name);
+    try { await fs.access(dest); continue; } catch { /* missing: copy it */ }
+    await fs.mkdir(widgetsDir(root), { recursive: true });
+    await fs.cp(path.join(src, name), dest, { recursive: true, errorOnExist: true, force: false });
+    added.push(name);
+  }
+  return added;
+}
+
 export async function installMod() {
   const home = process.env.HERDR_APP_HOME || path.join(os.homedir(), ".config", "herdr-app");
   const dest = path.join(home, "mods", "widget");

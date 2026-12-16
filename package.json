@@ -6,7 +6,7 @@
   "type": "module",
   "keywords": ["pi-package", "pi", "herdr"],
   "pi": {"extensions": ["./index.ts"]},
-  "files": ["index.ts", "lib.mjs", "widget.mjs", "mod", "README.md", "LICENSE"],
+  "files": ["index.ts", "lib.mjs", "widget.mjs", "mod", "widgets", "README.md", "LICENSE"],
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=1.4.0 <2",
     "@earendil-works/pi-tui": ">=1.4.0 <2"

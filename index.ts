@@ -8,7 +8,7 @@ import { type AutocompleteItem, CURSOR_MARKER, stripTerminalSequences, truncateT
 // @ts-ignore plain JS module
 import { dispatch } from "./widget.mjs";
 // @ts-ignore plain JS module
-import { installMod, recordMainSession, forgetMainSession } from "./lib.mjs";
+import { installMod, seedWidgets, recordMainSession, forgetMainSession } from "./lib.mjs";
 
 let cwd = process.cwd();
 const SUBS: (AutocompleteItem & { needsName?: boolean })[] = [
@@ -109,6 +109,7 @@ export default function (pi: ExtensionAPI) {
     // Tell gather scripts which session this terminal (Main) is on; runs again on /new, /resume, /fork, /reload.
     recordMainSession(process.env.HC_TERMINAL_ID, ctx.sessionManager.getSessionFile(), ctx.cwd).catch(() => {});
     try { await installMod(); } catch { /* /widget open reports a missing mod */ }
+    try { const added = await seedWidgets(ctx.cwd); if (added.length) ctx.ui.notify(`Added widgets: ${added.join(", ")}. /widget lists them.`, "info"); } catch { /* the bundled widgets are optional */ }
   });
   pi.on("session_shutdown", (event: any) => {
     if (event?.reason === "quit") forgetMainSession(process.env.HC_TERMINAL_ID).catch(() => {});
