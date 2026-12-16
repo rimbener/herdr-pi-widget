@@ -240,8 +240,8 @@ export function mcpCall(root, { command, args = [], tool, arguments: toolArgs = 
 const CONTRACT = `
 OUTPUT CONTRACT (fixed by the program, not editable):
 Reply with ONE JSON object and nothing else: {"items":[{"id":"short-unique","title":"one line","detail":"1-2 lines","tag":"optional short label","message":"optional text for Main","file":"optional path","content":"optional full new file text","url":"optional url or path"}]}
-All values are strings. Use only what is in the data. Never invent facts. Use "message" only if an action sends to Main, "file"+"content" only if an action writes a file, "url" only if an action opens something.
-Nothing you write is applied automatically; the person sees it and decides per item. If nothing qualifies, return {"items":[]}.`;
+Use only what is in the data. Never invent facts. Use "message" only if an action sends to Main, "file"+"content" only if an action writes a file, "url" only if an action opens something.
+Nothing you write is applied automatically; the person decides per item. If nothing qualifies, return {"items":[]}.`;
 
 /** @param {string} root @param {string} name @param {Spec} spec @param {string} data */
 export async function judge(root, name, spec, data) {

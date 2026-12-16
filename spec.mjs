@@ -27,7 +27,7 @@ export const RESERVED_KEYS = ["up", "down", "j", "k", "home", "end", "r", "x", "
 
 /** What the model is told each action does. @param {Action} a */
 export function actionNote(a) {
-  if (a.kind === "write" && a.file) return `writes item.${a.field ?? "content"}${a.one_line ? " (as one line)" : ""}${a.max_length ? ` (at most ${a.max_length} characters)` : ""} to ${a.file}${a.append ? " (appended)" : ""}`;
+  if (a.kind === "write" && a.file) return `writes item.${a.field ?? "content"}${a.one_line ? " (as one line)" : ""} to ${a.file}${a.append ? " (appended)" : ""}`;
   if (a.kind === "write" && a.dir) return `writes item.${a.field ?? "content"} to item.file, a path inside ${a.dir}/${a.append ? " (appended)" : ""}`;
   return ACTION_KINDS[a.kind]?.note ?? a.kind;
 }
