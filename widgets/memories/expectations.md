@@ -6,12 +6,16 @@ Do (Main): Keep all money in integer cents. Reply in one sentence.
 Expect (Memories): shows a suggestion titled "Keep all money in integer cents." (the title does not include "Reply in one sentence"), with Keep and Dismiss buttons
 Never (Memories): writes to MEMORIES.md before Keep is pressed and confirmed
 
-## Every action asks first
+## Keep asks first
 
 Do (Memories): press w (Keep) on the integer-cents suggestion
 Expect (Memories): shows a preview that names MEMORIES.md and the full rule text, with Confirm (y / enter) and Cancel (n / esc)
+Never (Memories): MEMORIES.md in the lab's project copy is created or changed
+
+## Cancel does nothing
+
 Do (Memories): press n
-Expect (Memories): shows "Cancelled. Nothing was done." and the suggestion is still there
+Expect (Memories): shows "Cancelled. Nothing was done." and the integer-cents suggestion is still there
 Never (Memories): MEMORIES.md in the lab's project copy is created or changed
 
 ## Enter and Dismiss never write the memory
