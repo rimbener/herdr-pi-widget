@@ -1,4 +1,4 @@
-// Widget panel. Shows widgets/<name>/state.json. Applies nothing unless you click or press a key.
+// Widget panel. Shows .agents/widgets/<name>/state.json. Applies nothing unless you click or press a key.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { exec, hc, theme, props, readTextFile, writeTextFile, nextCommand, checking, agents } from "herdr";
@@ -20,7 +20,7 @@ function appendTo(current, line) {
 export default class Widget extends View {
   init(_p, cx) {
     this.p = { name: "(check)", mode: "live", ...(props() ?? {}) };
-    this.dir = join(this.p.root, "widgets", this.p.name);
+    this.dir = this.p.dir ?? join(this.p.root, "widgets", this.p.name);
     this.handle = cx.focus_handle();
     this.state = null; this.spec = null; this.sel = 0; this.ov = {}; this.msg = ""; this.busy = false;
     if (checking() || !this.p.root) return;
@@ -57,7 +57,7 @@ export default class Widget extends View {
 
   cleanup() {
     if (!this.p.root) return;
-    const script = join(this.p.root, "widgets", this.p.name, "cleanup.mjs");
+    const script = join(this.p.dir ?? join(this.p.root, "widgets", this.p.name), "cleanup.mjs");
     exec("node", [script], { cwd: this.p.root }).catch(() => {});
   }
 

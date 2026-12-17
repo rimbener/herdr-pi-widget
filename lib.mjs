@@ -18,14 +18,14 @@ export const HELP = `/widget: small panels beside Main in Herdr
   /widget open <name> [--sample]   show it beside Main, keep it there
   /widget close <name>         remove the panel
   /widget refresh <name> [--sample]  gather and judge once, now (no panel needed)
-  /widget sample <name>        gather live data and save it as widgets/<name>/sample.json
+  /widget sample <name>        gather live data and save it as .agents/widgets/<name>/sample.json
   /widget --help               this guide
 
 Gather scripts get env WIDGET_MAIN (the Main terminal, e.g. t4r), WIDGET_MAIN_SESSION (Main's current
 session file, recorded by this extension in Main; empty until Main has run /reload or restarted with it;
 WIDGET_MAIN_SESSION_WHY says why when it is empty) and WIDGET_ROOT. Use them to show only Main's data.
 
-Files, per widget, in widgets/<name>/:
+Files, per widget, in .agents/widgets/<name>/ (the older widgets/<name>/ also works):
   widget.json       settings: source, model, thinking, actions, refresh
   instructions.md   what the model judges and writes (edit it freely)
   sample.json       saved data, used by --sample (same data every time). It is piped to the
@@ -98,8 +98,13 @@ export const ACTION_KINDS = {
 };
 
 // ---------- paths / files ----------
-export const widgetsDir = (root) => path.join(root, "widgets");
-export const dirOf = (root, name) => path.join(widgetsDir(root), name);
+// Widgets live in .agents/widgets/<name>/; the older widgets/<name>/ is still read. A widget is found where its widget.json is.
+export const WIDGET_DIRS = [".agents/widgets", "widgets"];
+export const widgetsDir = (root) => path.join(root, WIDGET_DIRS[0]);
+export const dirOf = (root, name) => {
+  const dirs = WIDGET_DIRS.map((d) => path.join(root, d, name));
+  return dirs.find((d) => existsSync(path.join(d, "widget.json"))) ?? dirs.find((d) => existsSync(d)) ?? dirs[0];
+};
 export function checkName(name) {
   if (!name || !/^[a-z0-9][a-z0-9_-]{0,40}$/i.test(name)) throw new Error(`Bad widget name "${name ?? ""}". Use letters, digits, - or _.`);
   return name;
@@ -120,14 +125,17 @@ export async function loadSpec(root, name) {
 }
 
 export async function listWidgets(root) {
-  const d = widgetsDir(root);
-  if (!existsSync(d)) return [];
-  const out = [];
-  for (const e of await fs.readdir(d, { withFileTypes: true })) {
-    if (!e.isDirectory() || !existsSync(path.join(d, e.name, "widget.json"))) continue;
+  const out = [], seen = new Set();
+  for (const base of WIDGET_DIRS) {
+   const d = path.join(root, base);
+   if (!existsSync(d)) continue;
+   for (const e of await fs.readdir(d, { withFileTypes: true })) {
+    if (!e.isDirectory() || seen.has(e.name) || !existsSync(path.join(d, e.name, "widget.json"))) continue;
+    seen.add(e.name);
     const spec = await readJson(path.join(d, e.name, "widget.json"));
     const pane = await readPane(root, e.name);
     out.push({ name: e.name, description: spec.description ?? "", open: !!pane, sample: existsSync(path.join(d, e.name, "sample.json")), refresh: spec.refresh_seconds, model: spec.model });
+   }
   }
   return out;
 }
@@ -469,7 +477,7 @@ export async function openWidget(root, name, { sample = false } = {}) {
     if (f.code === 0 && !/error/i.test(f.stdout)) return { pane: prev.pane, reused: true };
     await fs.rm(panePath(root, name), { force: true });
   }
-  const props = { name, root, kit: KIT, main, mode: sample ? "sample" : "live" };
+  const props = { name, root, dir: dirOf(root, name), kit: KIT, main, mode: sample ? "sample" : "live" };
   const r = await run("herdr-app", ["do", "pane.split", JSON.stringify({ direction: "right", pane: mine.pane, mod: "widget", props })]);
   let out; try { out = JSON.parse(r.stdout); } catch { out = {}; }
   if (r.code !== 0 || out.error || !out.pane) throw new Error(`pane.split failed: ${(out.error || r.stderr || r.stdout).toString().trim().slice(0, 300)}. Is the widget mod linked? Run: node widget-kit/widget.mjs install`);
@@ -488,7 +496,7 @@ export async function closeWidget(root, name) {
 }
 
 // ---------- install: link the mod into the Herdr app ----------
-/** Copy the widgets bundled with this package (widgets/<name>/) into the project's widgets/ folder. Never overwrites: a widget that already exists there, edited or not, is left alone. */
+/** Copy the widgets bundled with this package (widgets/<name>/) into the project's .agents/widgets/ folder. Never overwrites: a widget that already exists there, edited or not, is left alone. */
 export async function seedWidgets(root) {
   const src = path.join(KIT, "widgets");
   let names = [];

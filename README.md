@@ -23,7 +23,7 @@ Run `/reload` in Pi, or start Pi again. At start the extension links its panel m
 | `memories` | Suggests project-wide rules from prompts typed in Main. Keep appends one line to `MEMORIES.md`; Dismiss hides it for good. |
 | `todos` | One card per task in Main: doing, done, waiting. |
 
-When Pi starts, any bundled widget missing from the project's `widgets/` folder is copied there. A widget that is already there is never overwritten, so your edits stay. Delete a widget's folder and it comes back at the next start. Saved data (`state.json`, `sample.json`, reports) is not bundled.
+When Pi starts, any bundled widget missing from the project's `.agents/widgets/` folder (the older `widgets/` is still read) is copied there. A widget that is already there is never overwritten, so your edits stay. Delete a widget's folder and it comes back at the next start. Saved data (`state.json`, `sample.json`, reports) is not bundled.
 
 ## Use
 
@@ -31,13 +31,13 @@ When Pi starts, any bundled widget missing from the project's `widgets/` folder 
 |---|---|
 | `/widget` | List saved widgets |
 | `/widget new <name> <text>` | Create a widget. Asks for what the text leaves out, each time with a suggestion |
-| `/widget sample <name>` | Gather live data and save it as `widgets/<name>/sample.json` |
+| `/widget sample <name>` | Gather live data and save it as `.agents/widgets/<name>/sample.json` |
 | `/widget open <name> [--sample]` | Show the panel beside Main and keep it there |
 | `/widget refresh <name> [--sample]` | Gather and judge once, now |
 | `/widget close <name>` | Remove the panel |
 | `/widget --help` | Full guide |
 
-Type a space after `/widget` for the subcommand menu. Widgets save in `widgets/<name>/` of the folder where Pi runs:
+Type a space after `/widget` for the subcommand menu. Widgets save in `.agents/widgets/<name>/` (or the older `widgets/<name>/`) of the folder where Pi runs:
 
 - `widget.json`: source, model, thinking level, actions, refresh time
 - `instructions.md`: what the model judges. Edit it freely
