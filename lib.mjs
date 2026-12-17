@@ -25,7 +25,7 @@ Gather scripts get env WIDGET_MAIN (the Main terminal, e.g. t4r), WIDGET_MAIN_SE
 session file, recorded by this extension in Main; empty until Main has run /reload or restarted with it;
 WIDGET_MAIN_SESSION_WHY says why when it is empty) and WIDGET_ROOT. Use them to show only Main's data.
 
-Files, per widget, in .agents/widgets/<name>/ (the older widgets/<name>/ also works):
+Files, per widget, in .agents/widgets/<name>/:
   widget.json       settings: source, model, thinking, actions, refresh
   instructions.md   what the model judges and writes (edit it freely)
   sample.json       saved data, used by --sample (same data every time). It is piped to the
@@ -98,13 +98,9 @@ export const ACTION_KINDS = {
 };
 
 // ---------- paths / files ----------
-// Widgets live in .agents/widgets/<name>/; the older widgets/<name>/ is still read. A widget is found where its widget.json is.
-export const WIDGET_DIRS = [".agents/widgets", "widgets"];
-export const widgetsDir = (root) => path.join(root, WIDGET_DIRS[0]);
-export const dirOf = (root, name) => {
-  const dirs = WIDGET_DIRS.map((d) => path.join(root, d, name));
-  return dirs.find((d) => existsSync(path.join(d, "widget.json"))) ?? dirs.find((d) => existsSync(d)) ?? dirs[0];
-};
+// Widgets live in .agents/widgets/<name>/.
+export const widgetsDir = (root) => path.join(root, ".agents", "widgets");
+export const dirOf = (root, name) => path.join(widgetsDir(root), name);
 export function checkName(name) {
   if (!name || !/^[a-z0-9][a-z0-9_-]{0,40}$/i.test(name)) throw new Error(`Bad widget name "${name ?? ""}". Use letters, digits, - or _.`);
   return name;
@@ -125,17 +121,14 @@ export async function loadSpec(root, name) {
 }
 
 export async function listWidgets(root) {
-  const out = [], seen = new Set();
-  for (const base of WIDGET_DIRS) {
-   const d = path.join(root, base);
-   if (!existsSync(d)) continue;
-   for (const e of await fs.readdir(d, { withFileTypes: true })) {
-    if (!e.isDirectory() || seen.has(e.name) || !existsSync(path.join(d, e.name, "widget.json"))) continue;
-    seen.add(e.name);
+  const d = widgetsDir(root);
+  if (!existsSync(d)) return [];
+  const out = [];
+  for (const e of await fs.readdir(d, { withFileTypes: true })) {
+    if (!e.isDirectory() || !existsSync(path.join(d, e.name, "widget.json"))) continue;
     const spec = await readJson(path.join(d, e.name, "widget.json"));
     const pane = await readPane(root, e.name);
     out.push({ name: e.name, description: spec.description ?? "", open: !!pane, sample: existsSync(path.join(d, e.name, "sample.json")), refresh: spec.refresh_seconds, model: spec.model });
-   }
   }
   return out;
 }

@@ -22,13 +22,9 @@ const SUBS: (AutocompleteItem & { needsName?: boolean })[] = [
 ];
 
 function widgetNames(): string[] {
-  const out = new Set<string>();
-  for (const base of [".agents/widgets", "widgets"]) {
-    const d = path.join(cwd, base);
-    try { for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory() && existsSync(path.join(d, e.name, "widget.json"))) out.add(e.name); }
-    catch { /* folder missing */ }
-  }
-  return [...out];
+  const d = path.join(cwd, ".agents", "widgets");
+  try { return readdirSync(d, { withFileTypes: true }).filter(e => e.isDirectory() && existsSync(path.join(d, e.name, "widget.json"))).map(e => e.name); }
+  catch { return []; }
 }
 
 /** Each value replaces the entire argument prefix. */

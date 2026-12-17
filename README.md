@@ -23,7 +23,7 @@ Run `/reload` in Pi, or start Pi again. At start the extension links its panel m
 | `memories` | Suggests project-wide rules from prompts typed in Main. Keep appends one line to `MEMORIES.md`; Dismiss hides it for good. |
 | `todos` | One card per task in Main: doing, done, waiting. |
 
-When Pi starts, any bundled widget missing from the project's `.agents/widgets/` folder (the older `widgets/` is still read) is copied there. A widget that is already there is never overwritten, so your edits stay. Delete a widget's folder and it comes back at the next start. Saved data (`state.json`, `sample.json`, reports) is not bundled.
+When Pi starts, any bundled widget missing from the project's `.agents/widgets/` folder is copied there. A widget that is already there is never overwritten, so your edits stay. Delete a widget's folder and it comes back at the next start. Saved data (`state.json`, `sample.json`, reports) is not bundled.
 
 ## Use
 
@@ -37,7 +37,7 @@ When Pi starts, any bundled widget missing from the project's `.agents/widgets/`
 | `/widget close <name>` | Remove the panel |
 | `/widget --help` | Full guide |
 
-Type a space after `/widget` for the subcommand menu. Widgets save in `.agents/widgets/<name>/` (or the older `widgets/<name>/`) of the folder where Pi runs:
+Type a space after `/widget` for the subcommand menu. Widgets save in `.agents/widgets/<name>/` of the folder where Pi runs:
 
 - `widget.json`: source, model, thinking level, actions, refresh time
 - `instructions.md`: what the model judges. Edit it freely

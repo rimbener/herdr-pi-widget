@@ -20,7 +20,7 @@ function appendTo(current, line) {
 export default class Widget extends View {
   init(_p, cx) {
     this.p = { name: "(check)", mode: "live", ...(props() ?? {}) };
-    this.dir = this.p.dir ?? join(this.p.root, "widgets", this.p.name);
+    this.dir = this.p.dir;
     this.handle = cx.focus_handle();
     this.state = null; this.spec = null; this.sel = 0; this.ov = {}; this.msg = ""; this.busy = false;
     if (checking() || !this.p.root) return;
@@ -57,7 +57,7 @@ export default class Widget extends View {
 
   cleanup() {
     if (!this.p.root) return;
-    const script = join(this.p.dir ?? join(this.p.root, "widgets", this.p.name), "cleanup.mjs");
+    const script = join(this.p.dir, "cleanup.mjs");
     exec("node", [script], { cwd: this.p.root }).catch(() => {});
   }
 
