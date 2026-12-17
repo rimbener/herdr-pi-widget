@@ -23,7 +23,7 @@ If `prompts` is empty, or nothing qualifies, return `{"items": []}`. Never use p
 ## Output
 One item per qualifying prompt:
 - `id`: the prompt's `id`, exactly as given (e.g. `p-3f9a…`).
-- `title`: the memory itself: the rule as ONE short line (at most 100 characters) in plain words, stated as a rule for the project. Keep only the standing rule; drop any part that is only about the current reply. No line breaks, no leading "-" or "#". Keep writes exactly this line to MEMORIES.md.
+- `title`: the memory itself: the rule as ONE line (at most 100 characters), in the person's own words. Copy the rule's wording from the prompt; drop only the parts that are not the standing rule (anything about the current reply, greetings, questions, politeness words like "please" or "thanks"). Start with a capital letter and end with a period. Never add, swap or explain words: "Always run the linter before pushing. Be brief." becomes "Always run the linter before pushing.", not "Always run the project's linter before pushing code.". If the rule is over 100 characters, cut words; do not reword. No line breaks, no leading "-" or "#". Keep writes exactly this line to MEMORIES.md.
 - `detail`: the prompt text it came from, shortened if long.
 - `tag`: `memory`
 
